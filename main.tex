@@ -1,0 +1,1260 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[textwidth=6.35in,textheight=8.95in,centering,footskip=29pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Maximal order growth of cyclotomic units and the density of non-Wall-Sun-Sun primes},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Number theory},
+  pdfkeywords={cyclotomic units, multiplicative orders, Fibonacci quotients, Wall-Sun-Sun primes, prime density}
+}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\frenchspacing
+
+\title{\LARGE Maximal order growth of cyclotomic units\\[3pt]
+and the density of non-Wall--Sun--Sun primes}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each prime $\ell\ge5$ we find a set of rational primes of lower
+relative density $\gg\ell^{-1/2}$ on which multiplicative orders grow
+by a factor of $p$ at every lift from $p^n$ to $p^{n+1}$, simultaneously
+for a family of cyclotomic elements at infinitely many conductors.
+When $(\ell-1)/2$ is prime, the same set works for each non-torsion unit
+of the full or real $\ell$th cyclotomic field, with finitely many
+exceptions depending on the unit. At conductor five this set consists
+of the non-Wall--Sun--Sun primes above five. Its lower relative
+density exceeds $18.8\%$. The same bound holds for disagreement with
+any fixed rational prediction of the signed Fibonacci quotient.
+We obtain the density estimates from determinants attached to alternating
+harmonic sums. A construction with intervals of primes shows that the
+final weighted inequality alone cannot give a bound above $101/536$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The period of the Fibonacci sequence modulo $p$ divides its period
+modulo $p^2$. Wall's question about equality of these periods
+\cite{Wall} leads to a single divisibility test. Write $F_0=0$,
+$F_1=1$ and $F_{n+2}=F_{n+1}+F_n$. For a prime $p>5$, put
+\[
+ s_p=\left(\frac p5\right),\qquad Q_p=s_p\,\frac{F_{p-s_p}}p\bmod p .
+\]
+Here $p\mid F_{p-s_p}$, and $p$ is a Wall--Sun--Sun prime precisely
+when $Q_p=0$. The sign will allow us to follow a fixed Fourier
+coefficient as $p$ varies. We ask how often the congruence fails and
+what a failure implies for orders in other number fields.
+
+For the period interpretation, put
+$U=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$.
+The identity $U^n=F_nU+F_{n-1}I$ identifies the period with the order
+of $U$. The ratio of its eigenvalues has order dividing $p-s_p$
+modulo $p$, by Frobenius. If the period is unchanged, the order of the
+eigenvalue ratio modulo $p^2$ divides the period modulo $p$, which is
+prime to $p$. Reduction then preserves the order of the ratio, since
+the reduction kernel has exponent $p$. Thus $U^{p-s_p}$ is scalar
+modulo $p^2$. Conversely, if $p^2\mid F_{p-s_p}$, this power is scalar
+of determinant one, hence its square is the identity. The order
+modulo $p^2$ is then prime to $p$ and cannot increase. These calculations
+can be made in the unramified splitting ring, where the eigenvalues
+differ by a unit.
+
+\subsection{Density and order growth}
+For a set $S$ of rational primes let $\pi_S(X)=\#\{p\le X:p\in S\}$,
+$\theta_S(X)=\sum_{p\le X,\,p\in S}\log p$, and
+$\underline\delta(S)=\liminf_{X\to\infty}\pi_S(X)/\pi(X)$.
+For $c=A/B\in\mathbb Q$ in lowest terms with $B>0$, define
+\[
+ H(c)=\max(|A|,B),\qquad
+ C(c)=\{p>5:p\text{ prime},\ BQ_p\not\equiv A\pmod p\}.
+\]
+Every prime $p>5$ dividing $B$ counts as a disagreement.
+We use one target for the entire interval up to $X$.
+
+\begin{theorem}[Rational predictions for the Fibonacci quotient]\label{thm:fib}
+Uniformly for rational $c$, even chosen as a function of $X$,
+\begin{equation}\label{eq:targets}
+ \begin{split}
+ \theta_{C(c)}(X)+7.634\log H(c)&\ge (0.188003-o(1))X,\\
+ \theta_{C(c)}(X)+\log H(c)&\ge (0.13616-o(1))X .
+\end{split}
+\end{equation}
+For every fixed $c$ one has $\underline\delta(C(c))>0.188$. Both lower logarithmic densities
+\[
+ \liminf_{X\to\infty}\frac{\sum_{p\le X,\ p\in C(c)}(\log p)/p}{\log X},
+ \qquad
+ \liminf_{X\to\infty}\frac{\sum_{p\le X,\ p\in C(c)}1/p}{\log\log X}
+\]
+exceed $0.29758$. If $c=c(X)$ predicts $Q_p$ with only $o(X/\log X)$ exceptions up to
+$X$, then $\log H(c)\ge(0.13616-o(1))X$.
+\end{theorem}
+
+In particular, the lower relative density of non-Wall--Sun--Sun primes exceeds
+$18.8\%$. The same lower bound holds for the proportion of disagreements when
+$\log H(c)=o(X)$. Indeed, the difference between $\theta_S(X)/X$ and $\pi_S(X)/\pi(X)$
+tends to zero uniformly over prime subsets $S$, by partial summation and the prime
+number theorem. The height assertion follows from the second inequality because the
+exceptional primes contribute $o(X)$ to $\theta_{C(c)}(X)$.
+
+\subsection{A common set of primes for many conductors}
+
+Fix a prime $\ell\ge5$. Let $\mathcal M_\ell$ be the set of positive multiples $m$ of $\ell$ satisfying
+\begin{equation}\label{eq:subgroup}
+ 2 \in \langle -1,q\rangle\subseteq(\mathbb Z/\ell)^\times
+ \quad\text{for each prime }q\mid m\text{ with }q\ne\ell.
+\end{equation}
+There is no restriction on the exponents. In particular $2^b\ell^a\in\mathcal M_\ell$
+for $b\ge0,a\ge1$. Use $\mathcal O_m=\mathbb Z[\zeta_m]$ with $\zeta_m$ primitive.
+Orders below are taken in $(\mathcal O_m/p^n\mathcal O_m)^\times$.
+An element need only be invertible at $p$. We call growth \emph{maximal} when the
+order gains a factor $p$ at each lift. This places no requirement on the initial
+order modulo $p$.
+
+\begin{theorem}[Simultaneous order growth]\label{thm:orders}
+Let $S_\ell$ be the set of primes $p>\ell$ for which
+\[
+ (1+\zeta_\ell)^p\not\equiv 1+\zeta_\ell^p\pmod{p^2\mathcal O_\ell}.
+\]
+For every $p\in S_\ell$, every $m\in\mathcal M_\ell$ with $p\nmid m$, and every $n\ge1$, one has
+\begin{equation}\label{eq:growth}
+ \ord_{p^n}(u)=p^{n-1}\ord_{p}(u).
+\end{equation}
+This holds simultaneously for every primitive $m$th root and each of the elements
+\[
+ 1-\zeta_m,\qquad 1+\zeta_m,\qquad \zeta_m+\zeta_m^{-1},\qquad
+ \frac{1-\zeta_m^j}{1-\zeta_m},
+\]
+where the last expression ranges over $(j,m)=1$ with $2\in\langle -1,j\rangle$ modulo $\ell$.
+
+One has $\underline\delta(S_\ell)\gg\ell^{-1/2}$, and both lower logarithmic
+densities of $S_\ell$ are at least $1/2-O(1/\log\ell)$. The constants are absolute,
+with the prime limit taken first for each fixed $\ell$.
+
+For $\ell=5$ one has $S_5=C(0)$. Thus every $p\in C(0)$ works at all conductors prime to $p$ of the form
+\[
+ m=5^aN,\qquad a\ge1,\qquad q\mid N,\ q\ \text{prime}\ \Longrightarrow\ q\equiv\pm2\pmod5.
+\]
+\end{theorem}
+For example, a single non-Wall--Sun--Sun prime $p>5$ works at every $2^b5^a$ with
+$a\ge1$ and $b\ge0$. For $p>5$, failure for any listed element at one
+$m\in\mathcal M_5$ prime to $p$ and one level $n\ge2$ forces the Wall--Sun--Sun
+congruence. We make no claim that a Wall--Sun--Sun prime
+must fail at every conductor. Growth in the full quotient ring can occur even when
+some local components have unchanged order.
+
+\subsection{Fourier coefficients and units}
+
+The proof gives a further result at composite moduli. For odd $d>1$, $p\nmid 2d$, and $\xi^d=1$, put
+\[
+ \mathcal L_p(\xi)=\frac{(1+\xi)^p/(1+\xi^p)-1}{p}\bmod p,\qquad
+ Z_{p,d}(h)=\sum_{\xi^d=1,\ \xi\ne1}\xi^h\mathcal L_p(\xi).
+\]
+These expressions are formed over the rational integers localized at $p$ with the
+indicated roots adjoined. The sum belongs to $\mathbb F_p$, as will also follow
+from~\eqref{eq:interval} below. It uses all nonidentity roots, including imprimitive
+ones.
+
+\begin{theorem}[Individual Fourier coefficients]\label{thm:coords}
+Fix $d\ge5$ with $(d,6)=1$ and $h\not\equiv0\bmod d$. Put $d'=d/(d,h)$. For any fixed
+rational $c$ the primes with $Z_{p,d}(h)\ne c\bmod p$ have lower relative density at
+least $1/(12d')$. The same holds for rational targets of height $\exp(o(X))$ chosen
+separately at each endpoint $X$, with the comparison made on the whole interval $p\le
+X$ for that target. Primes dividing its denominator count as disagreements.
+
+For a prime $\ell\ge5$, let $k_p$ count the nonzero $Z_{p,\ell}(h)$ indexed by
+$(\mathbb Z/\ell)^\times/\{\pm1\}$. Then
+\begin{equation}\label{eq:many}
+ \liminf_{X\to\infty}\frac1{\log X}
+       \sum_{\ell<p\le X}\frac{\log p}{p}\log(1+k_p)
+ \ \ge\ \tfrac12\log\ell-O(1).
+\end{equation}
+The implied constant is absolute.
+\end{theorem}
+
+The cyclotomic orders have a consequence for arbitrary units. Let $F=\mathbb
+Q(\zeta_\ell+\zeta_\ell^{-1})$, $r_\ell=[F:\mathbb Q]=(\ell-1)/2$, and let $K$ be any
+fixed number field containing $F$. For $\epsilon\in\mathcal O_K^\times$ write
+\[
+ L_K(\epsilon)=\max\big(1,\max_{\iota:K\hookrightarrow\mathbb C}
+                 \bigl|\log |\iota(\epsilon)|\bigr|\big).
+\]
+Call the orbit of a unit of $F$ full if its conjugates generate a finite-index subgroup modulo torsion.
+
+\begin{theorem}[Units in extensions]\label{thm:units}
+Suppose $N_{K/F}\epsilon$ has full orbit. Among $p\in S_\ell$, the sum of $\log p$
+over all primes where~\eqref{eq:growth} fails for $\epsilon$ in $\mathcal O_K$ at any
+level is at most
+\[
+ (r_\ell-1)\log L_K(\epsilon)+O_K(1).
+\]
+The constant is independent of the unit. At each sufficiently large $p\in S_\ell$ the
+conclusion therefore holds simultaneously for all such units with $L_K(\epsilon)<c_K
+p^{1/(r_\ell-1)}$ for some $c_K>0$.
+
+The units whose norms lack full orbit form a finite union of subgroups of smaller
+rank. If $r_\ell$ is prime, the full-orbit condition is equivalent to
+$N_{K/F}\epsilon\ne\pm1$. In that case every fixed non-torsion unit of $F$ or of
+$\mathbb Q(\zeta_\ell)$ satisfies~\eqref{eq:growth} at all but finitely many primes
+in $S_\ell$, with the exceptions allowed to depend on the unit.
+\end{theorem}
+
+Thus, when $r_\ell$ is prime, in each of these two fields a unit has maximal growth
+on a set of positive lower relative density if and only if it has infinite order.
+This includes the real cubic field of conductor seven and the full seventh cyclotomic
+field. For any fixed $K$ containing $\mathbb Q(\sqrt{5})$, the density bounds of
+Theorem~\ref{thm:fib} at $c=0$ transfer to every unit whose norm to $\mathbb
+Q(\sqrt{5})$ differs from $\pm1$. The dependence of the exceptional set on the unit
+is essential. At any unramified $p>2$, the $p$th power of a unit has the same order
+modulo $p$ as the unit itself and gains no factor at the first lift.
+
+\subsection{Previous work and outline of the proof}
+
+Williams \cite{Williams} expressed the Fibonacci quotient in terms of
+short harmonic sums. Under the number field $abc$ conjecture,
+W.~Peng \cite{Peng} proved infinitude of the non-Fibonacci--Wieferich
+primes. An unconditional determinant method emerged from work of
+Matsusaka \cite{Matsusaka} on finite zeta values and of Bachmann
+\cite{Bachmann} on non-Wolstenholme and non-Wieferich primes.
+For the Fibonacci problem, Nishibuchi \cite[Theorem~1.1 and its proof]{Nishibuchi}
+obtained $\underline\delta(C(0))\ge 35507/872136>0.0407$.
+A separate manuscript \cite{Split} treats the split classes
+$p\equiv\pm1\pmod5$ and states a lower bound of $X/(1000\log X)$
+for their non-Wall--Sun--Sun count up to sufficiently large $X$.
+
+The two residue types modulo five present a difficulty for a single
+harmonic interval. A shift giving the shorter interval for one type
+gives the longer interval for the other. In Section~\ref{sec:fourier}
+we identify the endpoint permutation with multiplication by $p$ on
+Fourier indices up to sign. At five, the two indices give opposite
+multiples of the same quotient. We can therefore use both intervals
+at every prime, even when testing a nonzero rational target.
+
+Our matrix starts from Nishibuchi's divided differences and parity
+argument \cite[(2.2) and Lemmas~2.2--2.4]{Nishibuchi}. Sections~\ref{sec:det}
+and~\ref{sec:local} allow arbitrary reduced odd shifts of the indicated
+kind and put the target in the mixed parity block. A row with one pole
+can be retained because its residue uses an existing interpolation node.
+Averaging the resulting estimates over the endpoint permutation gives
+the density bounds in Section~\ref{sec:mean}. The step from one conductor
+to many is algebraic. Section~\ref{sec:norm} isolates the subspace on
+which all the factors introduced by taking norms act injectively.
+
+For base two, Ogarko \cite[Sections~5--8]{Ogarko} used reflection to
+obtain repeated divisibility and combined estimates at several scales.
+At conductor five we construct two subspaces, one supported on odd
+indices and one obtained by reflection. The second factor of $p$
+requires control of all pairings modulo $p^2$. Sections~\ref{sec:extra}
+and~\ref{sec:five} give these calculations and combine seventeen dilates
+of a single weight. Section~\ref{sec:limit} gives a limitation of that
+weight. We derive the determinant estimates in full. The distribution
+results used below are the prime number theorem and its form for fixed
+arithmetic progressions.
+
+\section{Harmonic intervals and Fourier coefficients}\label{sec:fourier}
+
+\subsection{The roots of unity filter}
+Write $A_p(t)=\sum_{0<j<tp}(-1)^j/j\bmod p$ for $0\le t\le1$. For $d$ odd and $1\le
+k<d$ odd, with $p>3$ prime to $d$,
+\begin{equation}\label{eq:interval}
+ A_p(1/3)-A_p(k/d)=Z_{p,d}(kp).
+\end{equation}
+Indeed put $B_l=\sum_{0\le m\le p,\ m\equiv-lp\bmod d}\binom pm$.
+For $0<m<p$ use $\binom pm\equiv p(-1)^{m-1}/m\bmod p^2$ and $m=dj-lp$. Then
+\[
+ A_p((l+1)/d)-A_p(l/d)=
+ (-1)^{l+1}\frac{d(B_l-\ind_{l=0}-\ind_{l=d-1})}{p}\pmod p
+ \quad(0\le l<d).
+\]
+Filtering with the $d$th roots of unity gives the numerator before the sign as
+$\sum_{\xi^d=1}\xi^{lp}((1+\xi)^p-(1+\xi^p))$. Sum the signed identity for $0\le
+l<k$. For odd $k$ the geometric sum satisfies
+\[
+ (1+\xi^p)\sum_{l=0}^{k-1}(-1)^{l+1}\xi^{lp}=-(1+\xi^{kp}).
+\]
+The term at $\xi=1$ contributes $-(2^p-2)/p$. Also $\sum_{\xi\ne1}\mathcal L_p(\xi)=0$ since $\prod_{\xi\ne1}(1+\xi)=1$ and multiplication of the ratios adds their first-order terms. Thus $A_p(k/d)=-(2^p-2)/p-Z_{p,d}(kp)$ in $\mathbb F_p$.
+
+At $d=3$ the two nontrivial $1+\xi$ are sixth roots with $(1+\xi)^p=1+\xi^p$. This
+proves~\eqref{eq:interval}. Inversion preserves $\mathcal L_p(\xi)$ by cancellation
+of $\xi^{-p}$, so either sign of $kp$ gives the same answer. There is a unique odd
+$k$ in $(0,d)$ with $kp\equiv\pm h\bmod d$ if $h\not\equiv0\bmod d$. Reducing the
+fraction $k/d$ thus proves
+$Z_{p,d}(h)=Z_{p,d'}(h/(d,h))$, where $d'=d/(d,h)$.
+
+\subsection{The two sign classes at conductor five}
+At $d=5$, for $p>5$ write $\phi=(1+\sqrt5)/2$, $\bar\phi=(1-\sqrt5)/2$ and
+$L_n=\phi^n+\bar\phi^n$. Frobenius and quadratic reciprocity give $p\mid F_{p-s_p}$.
+The root formulas give $2F_{p-s_p}=L_p-s_p F_p$, $L_p^2-5F_p^2=-4$, and
+$L_p\equiv1\bmod p$. Substituting $s_pF_p=L_p-2f$, with $f=F_{p-s_p}$, yields
+$L_p^2-5L_pf+5f^2=1$. Hence $2(L_p-1)\equiv5F_{p-s_p}\bmod p^2$. For the fifth roots,
+\[
+ 5B_0=2^p+s_p L_{p+s_p}.
+\]
+In fact the four other $1+\xi$ are $\phi e^{\pm\pi i/5}$ and $\phi^{-1}e^{\pm2\pi
+i/5}$. Their $p$th powers sum to $L_{p+1}$ at $p\equiv\pm1\bmod10$ and to $-L_{p-1}$
+at $p\equiv\pm3\bmod10$. Since $s_p L_{p+s_p}=3L_p-5F_{p-s_p}$, the $l=0$ calculation
+gives $A_p(1/3)-A_p(1/5)=5F_{p-s_p}/(2p)\bmod p$. The four nontrivial Fourier
+coefficients sum to zero since $\sum_{h=1}^4\xi^h=-1$ for $\xi\ne1$ and
+$\sum_{\xi\ne1}\mathcal L_p(\xi)=0$. They are invariant under $h\mapsto-h$. Since
+$p\equiv\pm1\pmod5$ for $s_p=1$ and $p\equiv\pm2\pmod5$ otherwise, we obtain
+\begin{equation}\label{eq:signed}
+ Z_{p,5}(1)=\tfrac52 Q_p,\qquad Z_{p,5}(3)=-\tfrac52 Q_p .
+\end{equation}
+Fourier inversion is valid modulo $p$ because $p\nmid d$ and distinct $d$th roots
+have unit differences there. With value zero assigned at $\xi=1$, the transform at
+$h=0$ is already zero. Thus at a prime conductor $\ell$ all the coordinates vanish
+exactly when $(1+\zeta_\ell)^p\equiv1+\zeta_\ell^p\bmod p^2\mathcal O_\ell$,
+since all primitive roots are conjugate in the full ring. For $p>\ell$ this
+is equivalent to $p\notin S_\ell$.
+
+\section{A rational determinant with a variable target}\label{sec:det}
+
+A prescribed value of a harmonic difference lowers the rank of a matrix of divided
+differences modulo $p$. The target affects only the entries between indices of
+opposite parity. The two diagonal blocks have opposite signs as real quadratic forms,
+which keeps the determinant nonzero for every real choice of the target. This allows
+one to bound the cost of a rational prediction by its height.
+
+Take $r=1/3$, $t=h/d\in(0,1)$ in lowest terms with $h,d$ odd, $t\ne r$. Let $u+v=2$
+with $(u,v)=(1,1)$ or $(11/7,3/7)$. Choose $D$ with $uD,vD$ even integers. The $D$
+indices are the positive odds below $uD$ and positive evens at most $vD$. Define
+\[
+ R_a(z)=\sum_{j=2-a,4-a,\ldots,a}\frac{\epsilon_j}{j-z},\qquad
+ V_a(z)=\sum_{j=2-a,4-a,\ldots,a}\frac1{(j-z)^2},\qquad
+ \epsilon_j=\begin{cases}1&j>0,\\-1&j\le0.\end{cases}
+\]
+Write $S_a=R_a(r)-R_a(t)$, $V_a^*=V_a(r)-V_a(t)$ and
+$e_a=\ind_{2\mid a}$. Define a symmetric matrix $M$ and its row scaling $K$ by
+\begin{equation}\label{eq:matrix}
+ \begin{aligned}
+ M_{aa}(z_0)&=V_a^*/a,\qquad K(z_0)=\operatorname{diag}(a)M(z_0),\\
+ M_{ab}(z_0)&=\frac{2(S_a-S_b)+4z_0(e_a-e_b)}{b^2-a^2}\quad(a\ne b).
+ \end{aligned}
+\end{equation}
+Here $z_0$ denotes the predicted Fourier coefficient. The variable does not change
+either diagonal parity block.
+
+\subsection{Nonvanishing throughout the shift interval}
+For $0<z<1$, the increment $R_{a+2}(z)-R_a(z)=1/(a+2-z)+1/(a+z)$ has derivative
+between $-a^{-2}+(a+2)^{-2}$ and zero. Telescoping gives
+\[
+ |S_a-S_b|\le |r-t|\left|a^{-2}-b^{-2}\right|,
+ \qquad |K_{ab}|\le2|r-t|/(ab^2)
+\]
+for distinct indices of the same parity.
+
+For odd $a\ge3$, pair $j,-j$ in $V_a$, leaving $j=a$. Each pair is increasing and
+convex on $(0,1)$. For the first pair the secant slope from $r$ to any $t$ is at
+least its slope from 0 to $r$, equal to $39/16>2$. The singleton at $a=1$ also has
+slope greater than 2. For even $a$, pair $j$ with $2-j$ for $j\le0$. These pairs are
+decreasing and convex, and for the pair $0,2$ the slope from $r$ to 1 is
+$(2-9-9/25)/(2/3)<-2$. This bounds its secant slopes from $r$ above. Thus
+$|K_{aa}|>2|r-t|$ with opposite signs on the two parities. Both blocks are strictly
+diagonally dominant. For the row sums use $\sum_{b\ge2}b^{-2}<1$ at $a=1$ and
+$\sum_{b\ge1}b^{-2}<2$ otherwise. Dividing each row by $a$ preserves dominance. The
+two symmetric blocks of $M$ are opposite definite. For any real null vector, multiply
+each block equation by its own transposed part and subtract. The mixed terms cancel
+and both parts vanish.
+
+\subsection{Height and specialization}
+The degree of $\det K(z_0)$ is at most $vD$, since every variable entry uses one of
+the $vD/2$ even rows or columns. For $z_0=A/B$, put
+\[
+ \Delta=B^{vD}\det K(A/B)\ne0 .
+\]
+Expansion and the polynomial bounds in $D$ on each entry coefficient give
+\begin{equation}\label{eq:height}
+ \log|\Delta|\le vD\log H(z_0)+O_d(D\log D).
+\end{equation}
+We keep the negative rational valuations in the product formula. We call a local
+bound \emph{unconditional in the target} if it holds with $z_0$ an indeterminate.
+More explicitly, the minimum valuation of the coefficients of a polynomial is
+additive under multiplication, by reducing primitive polynomials modulo $p$. Extend
+it to rational functions by subtraction. This is a discrete valuation with residue
+field $\mathbb F_p(z_0)$. All the target-independent matrix arguments below work over
+this valuation ring. If the determinant has valuation at least $e$, each coefficient
+belongs to $p^e\mathbb Z_{(p)}$. Its homogenization is a sum of these
+coefficients times $A^iB^{vD-i}$, so $v_p(\Delta)\ge e$ even when $p\mid B$. At a \emph{match}, meaning $B Z_{p,d}(h)\equiv A\bmod p$,
+one has $p\nmid B$ and can work directly at $A/B$.
+
+\section{Local valuations and the rank estimate}\label{sec:local}
+
+In this section $p$ is a sufficiently large prime with $p\nmid6d$. The rank estimate
+comes from an interval of even integers. Its endpoints depend on the residue of $p$
+through the choice of odd representative in~\eqref{eq:interval}.
+For either shift $z=c_z/d_z$ in lowest terms, let $\rho_z=k/d_z$
+where $0<k<d_z$ is odd and $kp\equiv\pm c_z\bmod d_z$. Thus $\rho_r=r$. Set
+\[
+ \begin{gathered}
+ \alpha=\min(r,\rho_t),\quad \beta=\max(r,\rho_t),\quad
+ \eta=\operatorname{sgn}(r-\rho_t),\\
+ T=\{m\in2\mathbb Z:\alpha p<m<\beta p\},\qquad x=p/D .
+ \end{gathered}
+\]
+Then $|T|=(\beta-\alpha)p/2+O(1)$. The value detected by~\eqref{eq:matrix} is
+$\eta(A_p(\beta)-A_p(\alpha))=Z_{p,d}(h)$.
+
+\subsection{Translation of the shifts}
+Set $\delta_z=-\rho_z p$, $N_z$ the least even integer above $\rho_z p$,
+$O_a(w)=2w/(w^2-a^2)$ and $D_a(w)=-4aw/(w^2-a^2)^2$.
+Reindexing gives
+\[
+ R_a(w+2)-R_a(w)=O_a(w)-2/(w+\ind_{a\ {\rm odd}}),\qquad
+ V_a(w+2)-V_a(w)=D_a(w).
+\]
+Here $N_z+\delta_z$ is $z$ or $2-z$, by the congruence and parity defining $\rho_z$.
+Reflection $j\mapsto2-j$ preserves $V_a$, and $R_a(2-z)=R_a(z)-2\ind_{a\ {\rm
+odd}}/(1-z)$. In the reflected case $N_z-1>\rho_z p$, and otherwise $N_z-1<\rho_z p$.
+Thus the exact identities are
+\begin{equation}\label{eq:translate}
+ R_a(z)=R_a(\delta_z)+
+   \sum_{0\le m<\rho_z p,\ 2\mid m}O_a(m+\delta_z)
+    -2\sum_{0\le j<\rho_z p,\ j\equiv a\bmod 2}\frac1{j+\delta_z},
+\end{equation}
+and the analogous formula for $V_a$ with $D_a$ and no last sum.
+
+Call $a$ regular if $a<\alpha p$ for even $a$ or $a<(1-\beta)p$ for odd $a$. Then
+\begin{equation}\label{eq:regular}
+ \begin{aligned}
+ S_a&\equiv\eta\left(\sum_{m\in T} O_a(m)
+ -2\sum_{\substack{\alpha p<j<\beta p\\ j\equiv a\bmod 2}}\frac1j\right)\pmod p,\\
+ V_a^*&\equiv\eta\sum_{m\in T}D_a(m)\pmod p.
+ \end{aligned}
+\end{equation}
+For this reduction compare the two terminal even arguments $N_z$ first. The
+denominators at these arguments are units for large $p$. Indeed for even $a$ the
+differences are nonzero even numbers of absolute value below $2p$, and for odd $a$
+they are odd of absolute value below $p$ since $N_z+a-2<p$. The same holds between
+the terminals. Apply the two difference identities there, with the reflection
+adjustment just described. This avoids reducing summands of~\eqref{eq:translate}
+through intermediate poles.
+
+\subsection{Scaling the rows and columns}
+Fix $L=10d$. Every elementary denominator $|d_zj-c_z|,|b-a|,b+a$ is at most $LD$. The
+identity $2a/(b^2-a^2)=1/(b-a)-1/(b+a)$ shows that primes up to $\sqrt{LD}$ cost at
+most $2D\lfloor\log_p(LD)\rfloor$ each in negative valuation. Their total logarithmic
+cost is $O_d(D^{3/2}\log D)=o_d(D^2)$. At larger primes, writing $[y]_+=\max(0,y)$, put
+\[
+ r_0=[\min(u,(1-\beta)x,x-v,2x-u)]_+,\qquad
+ s_0=[\min(v,\alpha x,x-u)]_+.
+\]
+Set $w_a=0$ for odds below $Dr_0$ and evens below $Ds_0$, and 1 otherwise. Leave the
+last even index free as well if it satisfies all three strict inequalities $a<\alpha
+p$, $a<p-uD$, $a<p$. The endpoint convention costs $O(1)$ only. Put
+$P=\operatorname{diag}(p^{w_a})$. Call $a$ free when $w_a=0$. Free indices are
+regular and have no collision $a\equiv\pm b\bmod p$ with any other index. For a mixed
+pair the sum is below $p$. For a same-parity pair the sum is even and below $2p$. The
+difference is then harmless as well. Each elementary denominator loses at most one
+power of $p$. A pair of free indices loses none, a pair with one free index loses at
+most one, and any other pair loses at most two. Thus $PKP$ is integral, at cost
+\[
+ 2\sum_a w_a=D(2-r_0-s_0)+O(1).
+\]
+For $p>LD$ use no weights. The unscaled matrix with indeterminate target is integral there.
+
+\subsection{Retaining rows with one pole}
+Removing every row with a pole would discard useful information. A row with just one
+pole corresponds to a node of the same interval $T$ as the regular rows. To keep
+these nodes distinct, take
+\[
+ C_e=\min(vD,\beta p),\qquad C_o=\min(uD,(1-\alpha)p,p-C_e).
+\]
+Let $J$ consist of the even indices $a\le C_e$ and the odd indices $a<C_o$. The odd
+cutoff is strict, so that opposite-parity indices have sum less than $p$. For
+instance, at $D=56$, $p=89$, $t=1/5$ and $(u,v)=(11/7,3/7)$ the cutoffs are $24$ and
+$65$. Including both endpoints would repeat the node $24=89-65$. With these
+conventions,
+\[
+ 2|J|=Dj_0+O(1),\qquad j_0=\min(x,\min(v,\beta x)+\min(u,(1-\alpha)x)).
+\]
+Like-parity sums are even and below $2p$, so there are no collisions in $J$. Every
+nonregular $a\in J$ has just one pole. In fact $j$ in the defining lattice is
+characterized by $j\equiv a\bmod 2$, $|j-z|<a$. A pole has $|d_zj-c_z|=lp$, and the
+possible positive $l/d_z$ are congruent to $\pm\rho_z\bmod 2$ for even $a$ and
+$1\pm\rho_z\bmod 2$ for odd $a$, with exactly one sign of $j-z$ at each distance.
+Hence for a nonregular row
+\[
+ (m_a,\ell_a,p^2V_a^*\bmod p)=
+ \begin{cases}
+ (a,-\eta/\alpha,-\eta/\alpha^2)&2\mid a,\\
+ (p-a,\eta/(1-\beta),\eta/(1-\beta)^2)&2\nmid a,
+ \end{cases}
+ \qquad \ell_a=pS_a\bmod p .
+\]
+The $m_a$ are distinct nodes in $T$. Define, in the residue field,
+\[
+ Z_{am}=\begin{cases}
+ p^{w_a}/(m^2-a^2)&a\text{ regular},\\
+ \ell_a\,\ind_{m=m_a}/(2\eta m)&a\text{ nonregular}.
+ \end{cases}
+\]
+For $a,b\in J$ one has
+\begin{equation}\label{eq:block}
+ \begin{aligned}
+ (PMP)_{ab}&\equiv -4\eta\sum_{m\in T}m Z_{am}Z_{bm}\\
+ &\quad+4(z_0-Z_{p,d}(h))\,p^{w_a+w_b}\frac{e_a-e_b}{b^2-a^2}\pmod p,
+ \end{aligned}
+\end{equation}
+with the correction zero on the diagonal. For two regular indices
+use~\eqref{eq:regular},~\eqref{eq:interval} and the divided difference of $O_a(m)$.
+For regular $a$ and nonregular $b$ both sides are $-2p^{w_a}\ell_b/(b^2-a^2)$. On the
+pole rows only the diagonal survives, with value $-\eta\ell_a^2/m_a$ since an odd $a$
+is $-m_a$ in the field.
+
+In particular a one-pole row uses an existing node, which allows a larger block than
+using regular indices alone. At a match the rank on $J$ is at most $|T|$. In general
+the last term has rank at most twice the number of free even indices, at most
+$Ds_0+O(1)$. Multiplying rows by $a$ cannot increase rank. Restoring other rows and
+columns costs at most $2(D-|J|)$. Lifting a basis of the reduced kernel extracts one
+factor of $p$ per vector from the determinant. In particular the nullity at a match
+is at least $2|J|-D-|T|$. Thus for
+\[
+ H_0=[j_0-1-(\beta-\alpha)x/2]_+,\qquad S_0=[H_0-s_0]_+
+\]
+we have
+\begin{equation}\label{eq:rank}
+ v_p(\det(PKP))\ge
+ \begin{cases}DH_0-O(1)&\text{at a match},\\ DS_0-O(1)&\text{always}.\end{cases}
+\end{equation}
+All errors here are uniform for fixed $d$, including when the target varies.
+We only used integrality of $PMP$ on $J$. On the full index set the matrix to which
+the determinant argument applies is $PKP$.
+
+\section{Averaging over the conductor}\label{sec:mean}
+
+\subsection{The integrated rank gain}
+To prove Theorem~\ref{thm:coords}, first replace $(d,h)$ by $(d',h/(d,h))$
+using~\eqref{eq:interval}, so that $h$ is primitive. Take its odd representative up
+to sign. Use $u=v=1$. For each $\rho=k/d$ with $k$ odd in $(0,d)$ and $(k,d)=1$, take
+$(\alpha,\beta)$ from $1/3,\rho$. Let $L_\rho=\beta-\alpha$ and use the functions of
+Section~\ref{sec:local}. Define
+\[
+ g_\rho=2-r_0-s_0,\quad H_\rho=H_0,\quad
+ G_\rho=\int_0^\infty g_\rho(x)\,dx,\quad
+ U_\rho=\int_0^\infty H_\rho(x)\,dx .
+\]
+An overbar denotes the mean over the $m_0=\varphi(d)/2$ choices of $\rho$. Write
+$E_d=\overline U-\overline G$. Both profiles vanish beyond $3d$, since
+$L_\rho\ge2/(3d)$ and both regular cutoffs have saturated there.
+
+We claim
+\begin{equation}\label{eq:excess}
+ \begin{gathered}
+ E_d>1/4,\qquad \overline U\ge2T_d-3,\qquad \overline G\le T_d+9/4,\\
+ T_d=\frac d{\varphi(d)}\sum_{\substack{1\le j<d/2\\(j,d)=1}}\frac1j
+ \ge \sum_{1\le j<d/2}\frac1j .
+ \end{gathered}
+\end{equation}
+For the last inequality factor each integer into a part coprime to $d$ and a part
+supported on primes dividing $d$. Summing the latter part without a cutoff gives the
+Euler product $d/\varphi(d)$.
+
+For $x\ge3$ the cutoffs in $j_0$ both reach 1. Since $0<L_\rho<2/3$,
+\[
+ [1-L_\rho x/2]_+\ \ge H_\rho(x),\qquad
+ 1/L_\rho-3\le U_\rho\le 1/L_\rho .
+\]
+The pointwise inequality holds everywhere and is equality for $x\ge3$. The omitted
+integral of the triangle up to 3 is at most 3. Write $k=d-2j$. Then
+$1/L_\rho=3d/(2|d-3j|)$. The map $j\mapsto l=\min(|d-3j|,d-|d-3j|)$ permutes the
+coprime representatives $1\le j<d/2$ by multiplication by 3 up to sign. When
+$|d-3j|>d/2$, necessarily $j<d/6$ and $l=3j$. Discarding these terms loses from the
+harmonic sum in $l$ at most a third of the original sum. Therefore
+$\overline{1/L_\rho}\ge 2T_d$.
+
+For $u=v=1$ each free width is $[\min(1,cx,x-1)]_+$ with $c=1-\beta$ or $\alpha$.
+Direct integration of one minus this width gives
+\[
+ F(c)=\begin{cases}
+ 3/2&c\ge1/2,\\
+ 1/(2c(1-c))-1/2&0<c<1/2 .
+ \end{cases}
+\]
+For the second case the rising pieces change at $1/(1-c)$ and $1/c$. Consequently
+\[
+ G_\rho=F(\alpha)+F(1-\beta)\le5/4+\frac{1}{2\rho(1-\rho)} .
+\]
+This follows by separating $\rho\le1/3$, $1/3<\rho\le1/2$, and $\rho>1/2$. The last
+summand equals $(d/2)(1/k+1/(d-k))$. The pairs $\{k,d-k\}$ run through all units
+once. The smaller representatives contribute $T_d$ to the mean and the larger ones at
+most 1. This proves the two mean bounds.
+
+Thus $E_d\ge T_d-21/4$. For $d\ge301$ the harmonic sum through 150 exceeds $11/2$.
+For $5\le d<301$, $(d,6)=1$, the following finite rational calculation proves the
+remaining strict inequality. For each $\rho$ split the $x$ axis at the sorted
+distinct values
+\[
+ 0,\ 2,\ 1/\beta,\ 1/(1-\alpha),\ 1/\alpha,\ 1/(1-\beta),\ 2/L_\rho .
+\]
+Indeed $j_0=\min(x,2,1+\beta x,1+(1-\alpha)x)$, since the omitted line
+$(1+\beta-\alpha)x$ dominates $x$. Of the two lines with intercept 1, the one of
+smaller slope suffices. On a segment of length $b$ let $z,w$ be the endpoint values
+of $j_0-1-L_\rho x/2$. Add $b\max(z,w)^2/(2|z-w|)$ if $zw<0$, otherwise
+$b([z]_++[w]_+)/2$. This integrates $H_\rho$ exactly. Subtract $G_\rho$ and average.
+The minimum among the 99 moduli (6,843 endpoints) is $1429/4368$ at $d=5$. The
+functions \texttt{Jarea} and \texttt{balanced} in the companion script implement this
+finite part of~\eqref{eq:excess}.
+
+\subsection{Summing over primes}
+
+Restrict throughout to sufficiently large primes $p\nmid6d$. The rational product
+formula,~\eqref{eq:height}, scaling and~\eqref{eq:rank} give, for matches
+$M_h(c)=\{p:Z_{p,d}(h)=c\bmod p\}$ with denominator prime to $p$,
+\begin{equation}\label{eq:match}
+ \frac1D\sum_{p\in M_h(c)} H_{\rho_t(p)}(p/D)\log p
+ \le \overline G+\frac{\log H(c)}D+o_d(1).
+\end{equation}
+Indeed, $\log|\Delta|=\sum_p v_p(\Delta)\log p$. At primes
+$\sqrt{LD}<p\le LD$, removing the two scalings in~\eqref{eq:rank}
+gives the lower bound
+\[
+ v_p(\Delta)\ge D\left(\ind_{p\in M_h(c)}H_{\rho_t(p)}(p/D)
+                          -g_{\rho_t(p)}(p/D)\right)-O(1).
+\]
+Here the nonnegative term $S_0$ may be discarded. Primes below the
+cutoff cost $o_d(D^2)$ before division by $D^2$, and the bounded rounding
+losses cost $O_d(D)$ in total. For each fixed reduced
+$h$ the map from unit residue classes of $p$ to the odd representatives $k$ solving
+$kp\equiv\pm h\bmod d$ is two-to-one. The fixed-modulus prime number theorem, first
+on intervals and then by approximation, evaluates the total $g$ sum. It also gives
+$\overline U$ for the total $H$ sum. No distribution theorem for the match set is
+applied. Subtraction gives a weighted disagreement mass at least $E_d-\log
+H(c)/D-o_d(1)$. Since $H_\rho\le1$ and is supported on $[0,3d]$, take $D$ the largest
+even integer at most $X/(3d)$. For $\log H(c)=o(X)$ this gives at
+least $(E_d/(3d)-o_d(1))X$ in disagreement mass. As $E_d>1/4$, restoring the
+reduced modulus $d'$ gives the bound $1/(12d')$ in Theorem~\ref{thm:coords}.
+
+\subsection{Simultaneous failure and its extent}
+
+Now take $d=\ell$ prime and $c=0$. Average~\eqref{eq:match} over the $m_0$ indices
+$h$. At each $p$ the assignment $h\mapsto\rho_t(p)$ is a permutation. If all
+coordinates vanish, every term is present. Hence
+\begin{equation}\label{eq:average}
+ \begin{aligned}
+ \frac1D\sum_{p\notin S_\ell}\overline H(p/D)\log p&\le\overline G+o_\ell(1),\\
+ \frac1D\sum_{p\in S_\ell}\overline H(p/D)\log p&\ge E_\ell-o_\ell(1).
+ \end{aligned}
+\end{equation}
+In these sums primes up to $\ell$ can be omitted. The symbol $\overline H$ here
+denotes the mean of the functions $H_\rho$, with integral $\overline U$. It vanishes
+on $[0,1]$.
+
+\paragraph{Logarithmic averaging.}
+We use the following fact here and again in Section~\ref{sec:five}. A normalized
+upper bound $B+o(1)$ for a nonnegative Lipschitz weight $w(p/D)$ supported on
+$[1,L']$, with the factor $(\log p)/D$, extends from bounded-gap integer scales to
+real $D$ by rounding and the prime number theorem. Integrate against $dD/D$ from 1 to
+$X$. For $L'\le p\le X$ the substitution $x=p/D$ gives
+\[
+ \int_1^X w(p/D)\frac{\mathrm{d}D}{D^2}
+ =\frac1p\int_1^{L'} w(x)\dd x .
+\]
+Positivity gives a logarithmic upper bound $B/\int w$ after normalization by $\log X$. A lower bound works too, since the range $X<p\le L'X$ contributes only $O_{L',w}(1)$ by partial summation, as do the finitely many small primes. The same argument applies to a fixed finite collection of weights assigned to primes. The prime number theorem gives total normalized mass tending to 1. Partial summation with $1/\log t$ transfers a lower bound for the first logarithmic liminf to the second.
+
+Applying this to~\eqref{eq:average} gives lower logarithmic densities
+at least $1-\overline G/\overline U$. By~\eqref{eq:excess} this is at
+least $1/2-O(1/\log\ell)$.
+
+\paragraph{Relative density.}
+Write $B_\ell=\ell/m_0$ and $\lambda=\liminf\theta_{S_\ell}(X)/X$. Since
+$H_\rho(x)\le[1-x|j-\ell/3|/\ell]_+$, summing the triangle over integers gives
+\[
+ \overline H(x)\le \min(1,B_\ell/x)+1/m_0 .
+\]
+Indeed each horizontal section contains at most its length plus one integers. On the
+scales $X=3\ell D$ realizing the liminf, the largest possible weighted mass for this
+decreasing majorant is obtained by filling the smallest primes first. More
+explicitly, for any $\epsilon>0$ there is enough total log mass up to
+$(3\ell\lambda+\epsilon)D$ by the prime number theorem. Bound the decreasing part by
+its total there, then let $\epsilon$ tend to zero. For $A>0$,
+\[
+ \int_0^A\min(1,B_\ell/x)\dd x
+ \le B_\ell\big(1+\log^+(A/B_\ell)\big),
+ \qquad \log^+ t=\max(0,\log t)
+\]
+with $\log^+0=0$. The constant term contributes at most $3B_\ell$. Thus
+\[
+ E_\ell\le B_\ell\big(4+\log^+(3\ell\lambda/B_\ell)\big).
+\]
+To realize the liminf, round $X/(3\ell)$ to the nearest even integer. Changing $X$ by
+$O_\ell(1)$ changes its prime mass by $O_\ell(\log X)$. By~\eqref{eq:excess},
+$E_\ell/B_\ell\ge\tfrac12\log\ell-O(1)$. This gives $\lambda\gg\ell^{-1/2}$ for large
+$\ell$, and positivity for each remaining prime follows from
+Theorem~\ref{thm:coords}.
+
+Finally retain the individual disagreement indicators when averaging over $h$. For
+$p>\ell$ write $I_p$ for the set of assigned $\rho$ with nonzero coordinate, so
+$|I_p|=k_p$. The lower-bound averaging argument gives
+\[
+ \liminf_X\frac{1}{\log X}\sum_{\ell<p\le X}
+ \frac{\log p}{p}\sum_{\rho\in I_p}U_\rho\ \ge m_0 E_\ell .
+\]
+The smallest distance $|j-\ell/3|$ is at least $1/3$, and the $i$th smallest for
+$i\ge2$ is at least $(i-1)/2$. Hence the inner sum is at most $\ell(\log(1+k_p)+5/2)$
+by the harmonic sum bound. Division by $\ell$ proves~\eqref{eq:many}.
+This finishes the proof of Theorem~\ref{thm:coords}.
+
+\section{Norms, orders and unit lattices}\label{sec:norm}
+
+\subsection{The Frobenius quotient}
+The density assertion of Theorem~\ref{thm:orders} is now proved. To pass from the
+congruence at $\ell$ to the orders at $m$, we first linearize multiplication modulo
+$p^2$. For $u$ invertible modulo $p$ at conductor $m$ with $p\nmid m$ define
+\[
+ \mathcal D_m(u)=\frac{u^p/\sigma_p(u)-1}{p}\bmod p,\qquad
+ \sigma_j(\zeta_m)=\zeta_m^j\quad ((j,m)=1).
+\]
+The calculation takes place in $\mathcal O_m\otimes\mathbb Z_{(p)}$. Frobenius makes
+the numerator divisible by $p$. The map is additive under multiplication, equivariant
+under the Galois group, and zero on roots of unity of order dividing $2m$ for odd
+$p$. All the factors $1-\xi$ used below, with $\xi$ nontrivial of order dividing
+$2m$, are units at $p$. This follows, for example, from the product of $1-\xi$ over
+those nonidentity roots being $2m$.
+
+Put $A_m=\mathcal D_m(1-\zeta_m)$. It is fixed by $\sigma_{-1}$ since inversion
+changes $1-\zeta_m$ by a root of unity. At the prime conductor,
+\[
+ \mathcal D_\ell(1+\zeta_\ell)=(\sigma_2-1)A_\ell\ne0
+ \quad(p\in S_\ell).
+\]
+On the inversion-fixed subspace of $\mathcal O_\ell/p\mathcal O_\ell$ put
+$V_*=\operatorname{im}(\sigma_2-1)$, taking the image within this subspace. Its
+intersection with $\ker(\sigma_2-1)$ is zero. Indeed sum the powers of $\sigma_2$
+over its order, which divides $\ell-1$ and is prime to $p>\ell$. The sum kills the
+image and acts by an invertible scalar on fixed vectors. For any $j$ with
+$2\in\langle-1,j\rangle\bmod\ell$, the map $1-\sigma_j$ is injective on $V_*$, since
+a fixed vector for $\sigma_j$ there is also fixed by $\sigma_2$. All these maps
+commute and preserve $V_*$.
+
+\subsection{Descent to the prime conductor}
+Write $N_{m/n}$ for the norm from $\mathbb Q(\zeta_m)$ to $\mathbb Q(\zeta_n)$ when
+$n\mid m$. Choose compatible roots temporarily. The norm from $nq$ to $n$ of
+$1-\zeta_{nq}$ for a prime $q$ is $1-\zeta_n$ if $q\mid n$, and otherwise
+\[
+ \frac{1-\zeta_n}{1-\zeta_n^{\,q^{-1}\bmod n}} .
+\]
+Indeed multiply $1-\xi$ over all $q$th roots of $\zeta_n$ and in the second case omit
+the unique one of order $n$. Norms commute with $\sigma_p$ and hence transport the
+defect by summing conjugates. Iterating down to $\ell$ yields
+\begin{equation}\label{eq:norm}
+ \mathcal D_\ell(N_{m/\ell}(1-\zeta_m))
+   =\prod_{\substack{q\mid m\\q\ne\ell,\ q\ {\rm prime}}}
+       (1-\sigma_{q^{-1}\bmod\ell})A_\ell.
+\end{equation}
+One may strip repeated prime factors first. Equivariance lets the factors
+in~\eqref{eq:norm} descend through subsequent norms. Applying $\sigma_2-1$ to the
+right side gives a nonzero vector by~\eqref{eq:subgroup} and injectivity on $V_*$.
+Thus the defect upstairs is nonzero. For the ratio $(1-\zeta_m^j)/(1-\zeta_m)$, an
+extra factor $\sigma_j-1$ occurs in~\eqref{eq:norm} and the same test gives
+nonvanishing. This argument only uses the implication that vanishing upstairs forces
+vanishing of the norm. Changing the primitive root conjugates the result.
+
+The subgroup condition is sharp for this injectivity argument. If
+$2\notin\langle-1,q\rangle$, choose a character of $(\mathbb
+Z/\ell)^\times/\langle-1,q\rangle$ nontrivial on $2$. Over $\overline{\mathbb F}_p$
+the split cyclotomic algebra affords the regular representation, since the
+automorphisms permute the primitive roots regularly. As $p>\ell$, the character
+occurs in the inversion-fixed space. On its line $\sigma_2-1$ is invertible and
+$1-\sigma_q$ vanishes. This only describes the limitation of norm descent.
+
+For $1+\zeta_m$ use $1-(-\zeta_m)$, where $-\zeta_m$ has order $2m$, $m/2$ or $m$
+according as $m$ is odd, twice an odd integer, or divisible by 4. All these
+conductors stay in $\mathcal M_\ell$. Similarly
+$\zeta_m+\zeta_m^{-1}=\zeta_m^{-1}(1+\zeta_m^2)$, where squaring may remove a factor
+2. A nonzero defect at a smaller conductor stays nonzero on adjoining more roots,
+since $\mathcal O_{m'}\cap p\mathcal O_m=p\mathcal O_{m'}$ for nested fields by
+integrality (and similarly after localization).
+
+\subsection{Lifting the order}
+To finish, reduction modulo $p$ is a product of finite fields because $X^m-1$ is
+separable. Put $t_0=\ord_p(u)$, prime to $p$. If $u^{t_0}\equiv1\bmod p^2$, then
+$u^p/\sigma_p(u)$ has order dividing $t_0$ modulo $p^2$ and also dividing $p$ since
+it is 1 modulo $p$. This contradicts the nonzero defect. Thus $u^{t_0}=1+pz$ with
+$z\notin p\mathcal O_m$ locally. The binomial expansion for odd $p$ shows that each
+$p$th power raises the exact divisibility of the difference from 1 by one, and a
+power prime to $p$ preserves it. This proves~\eqref{eq:growth}. At $\ell=5$ the
+identification of $S_5$ follows from~\eqref{eq:signed} and Fourier inversion.
+Condition~\eqref{eq:subgroup} then says exactly $q\equiv\pm2\bmod5$ for the extra
+prime divisors.
+This completes the proof of Theorem~\ref{thm:orders}.
+
+\subsection{From one unit to the unit lattice}
+
+Let $A=\zeta_\ell+\zeta_\ell^{-1}\in F$. This is a unit, since $1+\zeta_\ell^2$ has
+norm $\Phi_\ell(-1)=1$ and $A$ is its product with a root of unity. Its defect is
+nonzero for $p\in S_\ell$ by the preceding argument. The same holds when computed in
+$F$, since the Frobenius automorphism restricts and integral reduction injects. Write
+$E_F=\mathcal O_F^\times/\{\pm1\}$ and $v=N_{K/F}\epsilon$. For $v$ of full orbit let
+$I(v)$ be the index in $E_F$ generated by its conjugates. Then $A^{I(v)}$ is a
+product of conjugates of $v$ with integral exponents, up to sign. Vanishing of the
+defect of $v$ therefore forces $p\mid I(v)$.
+
+Take $p\in S_\ell$ unramified in $K$. If~\eqref{eq:growth} fails for $\epsilon$, then
+$\epsilon^{t_0}\equiv1\bmod p^2$ for $t_0=\ord_p(\epsilon)$, by the binomial argument
+of Section~\ref{sec:norm}. Here $p\nmid t_0$ by unramifiedness. Taking the relative
+norm gives $v^{t_0}\equiv1\bmod p^2$, so $v^p/\sigma_p(v)$ is both of order dividing
+$t_0$ and of order dividing $p$ modulo $p^2$. This gives the required vanishing.
+Congruences pass through the relative norm by multiplying conjugates in a normal
+closure and contracting the ideal generated by $p^2$.
+
+Dirichlet's unit theorem identifies the real logarithmic image of $E_F$ as a full
+lattice in the coordinate-sum-zero hyperplane of $\mathbb R^{r_\ell}$. Fix a lattice
+basis. Every conjugate of $v$ has logarithmic coordinates bounded by
+$[K:F]L_K(\epsilon)$ in absolute value, hence basis coefficients
+$O_K(L_K(\epsilon))$. Choose $r_\ell-1$ independent conjugates. The absolute
+determinant of their integer coordinates is a multiple of $I(v)$, giving
+\[
+ I(v)\ll_K L_K(\epsilon)^{r_\ell-1}.
+\]
+Adding the fixed ramified primes proves the asserted bound on exceptional mass and
+its simultaneous consequence.
+
+For the orbit criterion choose a generator $\sigma$ of the cyclic group
+$\operatorname{Gal}(F/\mathbb Q)$. It acts on the real logarithmic hyperplane by a
+cyclic permutation, so on $E_F\otimes\mathbb Q$ its characteristic polynomial is
+\[
+ (X^{r_\ell}-1)/(X-1)=\prod_{a\mid r_\ell,\ a>1}\Phi_a(X).
+\]
+The factors are distinct and irreducible over $\mathbb Q$. Each rational component
+occurs once. A vector generates the whole module if and only if its projection to
+each component is nonzero, by the Chinese remainder theorem. The rationalized norm
+map from the units of $K$ is onto, since on included units of $F$ it raises to
+$[K:F]$. Thus the preimages of the missing-component subspaces give just a finite
+union of subgroups of smaller rank. For prime $r_\ell$ there is one component. In the
+full cyclotomic field a unit of relative norm $\pm1$ has all conjugates of absolute
+value 1, since the norm to the real subfield is the product with the complex
+conjugate. Its powers have bounded degree and monic integral minimal polynomials with
+bounded coefficients, so two positive powers coincide. This proves the assertion for
+every non-torsion unit there as well. Conversely a root of unity has bounded order at
+every level, so cannot satisfy~\eqref{eq:growth} for all $n$.
+This proves Theorem~\ref{thm:units}.
+
+\subsection{A lower bound for the rank}
+
+For prime $r_\ell$ consider the map
+\[
+ E_F/pE_F\longrightarrow\mathcal O_F/p\mathcal O_F,\qquad
+ [v]\longmapsto (v^p/\sigma_p(v)-1)/p .
+\]
+It is well defined, $\mathbb F_p$-linear and equivariant. For $p\in S_\ell$ its image
+contains the nonzero defect of $A$. The image is annihilated by
+$\Phi_{r_\ell}(\sigma)$, since the product of the conjugates of any unit is $\pm1$.
+Over $\mathbb F_p$ all irreducible factors of this polynomial have degree
+$\ord_{r_\ell}(p)$, by Frobenius orbits on primitive roots. Thus the image has
+dimension at least $\ord_{r_\ell}(p)$.
+
+For any $y\ge1$ the proportion of invertible classes modulo $r_\ell$ of order below
+$y$ is at most $y\,\tau(r_\ell-1)/(r_\ell-1)$, by summing over divisors of
+$r_\ell-1$, with $\tau$ the divisor count. Subtract this from the lower density
+bounds for $S_\ell$ to get bounds for rank at least $y$. For instance, for each fixed
+$0<\delta<1$, rank at least $r_\ell^{1-\delta}$ has lower logarithmic density at
+least
+\[
+ \frac12-O(1/\log\ell)-O_\delta(r_\ell^{-\delta/2}).
+\]
+Here we used the fixed-progression prime number theorem and $\tau(n)\ll_\delta
+n^{\delta/2}$. The latter follows by bounding $e+1\le q^{e\delta/2}$ at all
+sufficiently large primes $q$ and absorbing the finitely many other suprema into a
+constant. This estimate is for the indicated prime pairs. It requires no assertion
+that infinitely many such pairs exist.
+
+\section{Extra divisibility at conductor five}\label{sec:extra}
+
+Take $D=14n$, $(u,v)=(11/7,3/7)$. In~\eqref{eq:matrix} use $(t,z_0)=(1/5,5c/2)$ and
+$(3/5,-5c/2)$. Both matches in~\eqref{eq:block} are exactly $Q_p=c$ for $p>5$ with
+$p\nmid B$. The endpoints $\rho_t$ for the two shifts are permuted when $p$ changes
+sign class modulo five. At every $p>5$ there is one determinant of each type
+\[
+ (\alpha,\beta,\eta)=(1/5,1/3,1),\quad (1/3,3/5,-1).
+\]
+We need divisibility even at primes where the prediction fails. A reduction modulo
+$p$ alone does not determine the extra divisibility. For example,
+in~\eqref{eq:matrix} take $D=2$, $u=v=1$, $t=1/5$. Then
+\[
+ K(z_0)=\begin{pmatrix}11/16&w\\2w&-32296/2025\end{pmatrix},
+ \qquad w=397/270-4z_0/3.
+\]
+Since $F_{14}=377$, both $142$ and $2001$ reduce to $Z_{13,5}(1)=12$ modulo $13$. The
+two determinants are $-1286611196/18225$ and $-259173560516/18225$, of $13$-adic
+valuations two and three, respectively. What allows us to extract two powers
+systematically is a condition on pairings.
+
+\paragraph{Two-sided extraction.}
+Let $A$ be a square matrix over the valuation ring. Suppose that $s$
+independent left kernel vectors and $s$ independent right kernel vectors
+modulo $p$ have lifts $x_i,y_j$ satisfying
+\[
+ x_i^{\mathsf T} A y_j\equiv0\pmod{p^2}\qquad (1\le i,j\le s).
+\]
+Complete the
+lifts on each side to invertible bases. One may extract $p$ from each selected row
+and column, including both factors at their intersections. Thus $v_p(\det A)\ge2s$. Lifts can be changed because of the kernel conditions. For vectors
+supported on indices prime to $p$ in a scaled form $M$, divide the left vectors
+coordinatewise by their indices when passing to the corresponding scaled $K$. To
+check a column at a nonunit index against such a support, only the entries with one
+index on the support are needed. Symmetry handles the corresponding row and
+multiplication of that row by its index preserves divisibility.
+
+\subsection{Vectors supported on the odd indices}
+
+Set
+\[
+ \begin{gathered}
+ \lambda_0=\min(u,(1-\alpha)x,2x-u,x-\min(v,\beta x)),\\
+ d_0=\max(\beta x,u-x),\qquad E=[\lambda_0-\max(d_0,v)]_+ .
+ \end{gathered}
+\]
+We claim $v_p(\det(PKP))\ge DE-O(1)$ for the indeterminate target in the valuation of
+Section~\ref{sec:det}. This bound is available whether or not the target matches. If
+$E>0$, then $2x-u>v$, hence $x>1$. Let $Y$ consist of the odd indices below
+$D\lambda_0$. They are less than $p$ and their sums with all odd indices are below
+$2p$. Together with the even indices below $\beta p$ in the index set they form an
+admissible block for~\eqref{eq:block}.
+
+On $Y$ impose orthogonality to the columns $Z_m$ of~\eqref{eq:block} and to
+\[
+ C_m(a)=\frac{p^{w_a}}{m^2-a^2}\quad(a\in Y)
+\]
+for all even $0\le m\le d_0D$ outside $T$. These denominators are units. Below
+$\alpha p$ this follows from $a<(1-\alpha)p$, and above $\beta p$ use $m\le uD-p$ and
+$a<2p-uD$. There are at most $d_0D/2+O(1)$ conditions. Extend the vectors by zero.
+
+The resulting vectors annihilate all columns of the indicated block modulo $p$. The
+correction on an unweighted even column $b$ is proportional on $Y$ to $C_b$, since
+$b<\alpha p$.
+
+Every odd $b$ outside $Y$ is weighted since $r_0\le\lambda_0$, and $m=|p-b|$ is at
+most $d_0D$. For $b\ge p$ use $b\le uD$. For $b<p$ use the binding cutoff among
+$(1-\alpha)x,2x-u,x-\min(v,\beta x)$, since the cutoff $u$ alone omits no odd index.
+Its column on $Y$ is a multiple of $p^{w_a}/(m^2-a^2)$ modulo $p$, because
+$p^{w_a}S_a$ is integral and there is no collision. If $m\in T$ this is a $Z$ column
+as no pole row on $Y$ has this node.
+
+Even $b>\beta p$ with $b\le d_0D$ are weighted, have no collision on $Y$, and give
+multiples of $C_b$. Impose the actual restricted columns of $PMP$ for the remaining
+even $b>d_0D$. This costs at most $[v-d_0]_+D/2+O(1)$. We have a two-sided kernel of
+dimension at least $DE/2-O(1)$.
+
+For the extra factor, the target correction vanishes identically on the odd square.
+In~\eqref{eq:translate} an even node $m$ of a shift $z$ contributes the rank-one
+matrix
+\[
+ -4(m+\delta_z)c_m c_m^t,\qquad c_m(a)=\frac{p^{w_a}}{(m+\delta_z)^2-a^2}.
+\]
+The final parity constant in~\eqref{eq:translate} drops out. For $m<\alpha p$ this
+column is integral with residue $C_m$. For $m\in T$ the contributing endpoint is
+$\beta$, and it reduces to $Z_m$ on $Y$. Indeed the only singular case is $a=p-m$,
+where the denominator factors as $(1-\beta)p(2m-(1+\beta)p)$ and the numerator is
+$p$. Thus both factors of every pairing vanish modulo $p$.
+
+For the difference of the base terms at $\delta_r,\delta_t$ all odd denominators are
+units. Pairing opposite $j$ leaves only $j=a$ in the first derivatives, giving
+$R'_a(0)=1/a^2$ and $V'_a(0)=2/a^3$. The base contribution modulo $p^2$ is therefore
+$2(\delta_r-\delta_t)C_0C_0^t$, also killed. This proves the claim in both types.
+
+\subsection{Reflection at smaller primes}
+
+For $1/80\le x\le1$ scale every row and column by $p$ instead. Write $c_0=v,c_1=u$
+with subscripts modulo 2, $\tau_0=\alpha,\tau_1=1-\beta$, and
+\[
+ w_j^*=\min\left(\tau_j x,\ \min_{0\le k\le126}|c_{j+k}-kx|\right),\qquad j=0,1 .
+\]
+Fix a parity $j$. For every positive $b<Dw_j^*$ of this parity the whole group of
+indices congruent to $\pm b$ modulo $p$ is
+\[
+ a_k=|b+kp|,\qquad k\in\mathcal K=\{k\in\mathbb Z: |k|x<c_{j+k}\}.
+\]
+In fact no cutoff is within $b$ of the corresponding multiple of $p$, and
+$(127-\tau_j)/80>u$. The set $\mathcal K$ is symmetric, contains zero and does not
+depend on $b$. Centers have like parity and are below $p$, so their groups are
+disjoint.
+
+For this calculation write $S'_a=S_a+2z_0e_a$. Split
+\[
+ S'_{a_k}=A_k/p+T_{k,b},\qquad V^*_{a_k}=B_k/p^2+U_{k,b}
+\]
+into elementary poles and integral remainders. The pole coefficients are independent
+of $b$, even under $k\mapsto-k$, and vanish at zero. Indeed at parity $j+k$ each
+possible distance $l/d_z$ described in Section~\ref{sec:local} differs from $|k|$ by
+at least $\tau_j$, so precisely the distances below $|k|$ occur. All such
+coefficients are rational numbers with bounded denominators here.
+
+Also $T_{k,b}\equiv T_{-k,b}\bmod p$. For $k>0$ the increment from $kp-b$ to $kp+b$
+for $R_a(z)$ is the sum of $1/(kp+h+z)+1/(kp+h+2-z)$ over $h=-b,-b+2,\ldots,b-2$. No
+poles are crossed. Reversal $h\mapsto-h-2$ cancels it modulo $p$, and the added
+target is unchanged under reversal.
+
+Set $N=\operatorname{diag}(k)$ and
+\[
+ \begin{aligned}
+ L_{kl}&=\frac{A_k-A_l}{l-k}, & J_{kl}&=\frac{T_{k,b}-T_{l,b}}{l-k}\quad(k\ne l),\\
+ L_{kk}&=\operatorname{sgn}(k)B_k, & J_{kk}&=0 .
+ \end{aligned}
+\]
+Simultaneous reversal negates $L$ exactly and $J$ modulo $p$. The symmetric subspace
+has dimension one more than the antisymmetric one, and $L$ sends the former into the
+latter. Choose one nonzero symmetric null vector $y$ modulo $p$ and use the same
+symmetric lift on every group of this parity. Factoring the difference of squares as
+$(l-k)p(2b+(k+l)p)$, and expanding $1/|b+kp|$ on noncentral diagonal entries, gives
+\[
+ p^2M|_{\rm group}\equiv L/b+p\left(J/b-(NL+LN)/(2b^2)\right)\pmod{p^2}.
+\]
+Here $p$ is sufficiently large that the nonzero differences of shifts are units. The
+leading pairing is exactly zero by symmetry of the lift. The $J$ pairing vanishes
+modulo $p$ by reversal, and the terms containing $L$ vanish modulo $p$ by the kernel
+equation.
+
+Outside the group the scaled cross entries are zero modulo $p$. For distinct centers
+$b,b'$ they reduce modulo $p^2$ to $2p(A_k-A_l)/(b'^2-b^2)$. Pairing the same vector
+on both sides kills the antisymmetric numerator. Thus all required pairings vanish. There are $Dw_j^*/2+O(1)$ disjoint groups
+for this parity, each contributing one independent vector. Extracting on
+both sides and removing the uniform scaling yields
+\begin{equation}\label{eq:reflection}
+ v_p(\det K)\ge -2D+D\max(w_0^*,w_1^*)-O(1).
+\end{equation}
+Only one parity is used at a time. As in Section~\ref{sec:det} this lower bound
+passes to $\Delta$ at any rational target.
+
+\section{The Fibonacci density bounds}\label{sec:five}
+
+\subsection{A single weight for both types}
+Index the two types by $i=1,2$ in the order given at the start of
+Section~\ref{sec:extra}. On $[0,15]$ put
+\[
+ \begin{aligned}
+ g_i&=2-r_0-s_0-\max(S_0,E),\\
+ h_i&=\max(H_0,E)-\max(S_0,E),\\
+ b_i&=\ind_{[1/80,1]}(x)[\max(w_0^*,w_1^*)-r_0-s_0]_+ .
+ \end{aligned}
+\]
+The reflection interval has $H_0=S_0=E=0$. The term $b_i$ compensates for the switch
+from $P$ to the uniform scaling $pI$. At a given prime we use the larger of the
+applicable lower bounds for each determinant. Beyond 15 the unscaled entries with
+indeterminate target are integral at the large primes under consideration. With
+\[
+ G=\tfrac12\sum_i\int_0^{15}(g_i-b_i),\qquad h=\tfrac12(h_1+h_2)
+\]
+the local lower bound for each homogenized determinant at large primes
+up to $15D$ is $D(-g_i+b_i+\ind_{\mathrm{match}}h_i)-O(1)$. Applying~\eqref{eq:height}, using
+$H(\pm5c/2)\le5H(c)$ and averaging the two inequalities gives
+\begin{equation}\label{eq:weighted}
+ \sum_{p\notin C(c)}h(p/D)\log p
+ \le GD+v\log H(c)+o(D),\qquad v=3/7.
+\end{equation}
+At each $p$ the two determinants use opposite types and have the same match
+indicator by~\eqref{eq:signed}. Their average therefore uses $h$ independently
+of the residue class of $p$, so the ordinary prime number theorem suffices. The error is uniform in the rational target. We extend $h$
+by zero and round $D$ to the nearest multiple of 14 for arbitrary positive real
+scales tending to infinity. The left side changes by $O(1)$ by Lipschitz continuity
+and the prime number theorem.
+
+Here is a rational certificate. The integrals of $g_1,g_2$ are $635/1176,9759/2744$,
+respectively. The respective integrals of $b_1,b_2$ lie in $(0.087687,0.087688)$ and
+$(0.117731,0.117732)$, giving $1.94551<G<1.94552$. The consecutive vertices of $h$
+are
+\[
+ \begin{gathered}
+ (0,0),\ (11/7,0),\ (15/8,17/112),\ (15/7,3/14),\ (15/4,3/7),\\
+ (30/7,3/7),\ (15/2,3/14),\ (60/7,3/14),\ (15,0).
+ \end{gathered}
+\]
+In particular $\int h=4343/1568$, and the logarithmic averaging of
+Section~\ref{sec:mean} gives $1-G/\int h>0.29758$ for fixed $c$.
+
+\subsection{One scale and the height bound}
+Using a single scale keeps the coefficient of $\log H(c)$ equal to one after division
+by $v$. Take $R=53/4$, $D=X/R$ and discard the match terms above $X$
+in~\eqref{eq:weighted}. Since $h\le v$, the prime number theorem gives
+\[
+ \theta_{C(c)}(X)+\log H(c)\ge
+ \frac{X}{vR}\left(\frac{4343}{1568}-\frac{(15-R)^2}{60}-G-o(1)\right).
+\]
+This proves the second line of~\eqref{eq:targets}.
+
+\subsection{Seventeen scales and the density bound}
+The weight $h$ is small near the left edge of its support. Dilates at larger
+arguments give weight to smaller primes. We add the dilates before capping the sum at
+one, since a disagreement can be counted only once. Set $R=12.7779$ and $D=X/R$. The
+following seventeen pairs are exact rationals.
+\[
+ \begin{array}{@{}rr@{\qquad}rr@{\qquad}rr@{}}\toprule
+ b&w_b&b&w_b&b&w_b\\ \midrule
+ 1&2.5382&74.229&1.9089&507.88&0.2583\\
+ 4.2973&2.3626&98.955&0.2095&1386&0.8425\\
+ 6.9328&0.1003&117.85&0.4041&1624.8&0.7795\\
+ 17.874&2.1942&308.89&1.4661&1957.8&0.9897\\
+ 24.262&0.0573&401.55&0.4901&7487.3&2.5695\\
+ 28.797&0.2369&471.42&0.4044&&\\ \bottomrule
+\end{array}
+\]
+Let $W(x)=\sum_b w_b h(bx)$. Multiply~\eqref{eq:weighted} at $D/b$ by $w_b$ and sum.
+On $p\le X$ the sum of $\ind_{C(c)}$ and $W(p/D)\ind_{\mathrm{match}}$ is at least
+$\min(1,W(p/D))$. All omitted terms are nonnegative. Thus
+\[
+ \theta_{C(c)}(X)+v\log H(c)\sum_b w_b
+ \ge D\left(\int_0^R\min(1,W(x))\dd x-G\sum_b w_b/b-o(1)\right).
+\]
+The clipped integral exceeds $8.77647$, $\sum w_b/b<3.27634$, and $v\sum w_b=534363/70000<7.634$. Since
+\[
+ \frac{8.77647-1.94552\cdot3.27634}{12.7779}>0.188003 ,
+\]
+the first line of~\eqref{eq:targets} follows. This completes the proof of Theorem~\ref{thm:fib}.
+
+For reproducibility, a maximum or minimum of two piecewise affine functions is
+obtained by merging their breakpoint sets and inserting the zero of the difference on
+each segment where the endpoint signs are opposite. Linear interpolation and the
+trapezoid rule then give the exact integral. For the reflection term restrict the
+integral to the indicated interval. For the clipped sum divide the abscissas of the
+vertices by each $b$, merge the lists, and insert the crossings of the cap. With
+$I=\int_0^R\min(1,W(x))\dd x$ and $T=\sum_b w_b/b$, the unrounded lower bound is
+$(I-GT)/R=0.1880050502\ldots$.
+
+\section{A limitation of the weighted inequality}\label{sec:limit}
+
+At target zero,~\eqref{eq:weighted} bounds the mass of the Wall--Sun--Sun primes
+against every sufficiently large real dilate of $h$. How much can one deduce from
+this information alone? Write $\mathbb P$ for the set of rational primes.
+
+\begin{proposition}\label{thm:limit}
+For the weight $h$ and constant $G$ of Section~\ref{sec:five}, there is a set
+$W_*\subseteq\mathbb P$ with
+\[
+ \limsup_{D\to\infty}\frac1D\sum_{p\in W_*}h(p/D)\log p<G,\qquad
+ \underline\delta(\mathbb P\setminus W_*)=\frac{101}{536}.
+\]
+Here $D$ ranges over all positive real numbers.
+\end{proposition}
+
+\begin{proof}
+Put $a=3/8$, $b=87/20$, and mark the primes in
+\[
+ W_*=\mathbb P\cap\bigcup_{j\in\mathbb Z}(a b^j,b^j].
+\]
+The intervals are disjoint since $ab>1$. At $X=b^N$, the prime number theorem and
+summation of the geometric series give
+\[
+ \frac{\theta_{\mathbb P\setminus W_*}(X)}X\longrightarrow
+ 1-\frac{1-a}{1-1/b}=\frac{101}{536}.
+\]
+To justify the limit, fix the last $J$ intervals first. The earlier log mass is $O(X
+b^{-J})$ uniformly by $\theta(y)=O(y)$. Between consecutive endpoints the limiting
+unmarked fraction increases on the unmarked part and decreases on the marked part.
+This follows also by replacing the prime mass by length with $o(X)$ error uniformly
+in the last interval. Hence the displayed endpoint limit is the liminf.
+
+At scale $D$ choose an integer $j$ with $t=b^j/D\in[1,b]$. Only three intervals can
+contribute on the support $[11/7,15]$, since $t/b\le1$ and $ab^3>15$. The normalized
+weighted marked mass is
+\[
+ P(t)+o(1),\qquad P(t)=\sum_{i=0}^2\int_{a b^i t}^{b^i t}h(x)\,dx .
+\]
+The error is uniform in $t$ by partial summation and the uniform $o(D)$ error of the
+prime number theorem on a fixed compact range of multiples of $D$. Extend $h$ by
+zero. For every vertex abscissa $s$ of $h$ cut $[1,b]$ at the interior points among
+$s/b^i,s/(ab^i)$, $0\le i\le2$. Including endpoints gives 18 points. Between cuts,
+\[
+ P'(t)=\sum_{i=0}^2 b^i\left(h(b^it)-a h(a b^i t)\right)
+\]
+is affine. The only extra candidates for a maximum are its two strict
+positive-to-negative crossings. Exact evaluation at these 20 candidates gives
+\[
+ \max_{1\le t\le b}P(t)
+ =P(2522400/860209)
+ =\frac{374842331}{192686816}<1.94535<G .
+\]
+This proves both assertions.
+\end{proof}
+
+Thus~\eqref{eq:weighted} at zero, even together with ordinary prime distribution,
+cannot force a lower relative density above $101/536=0.1884328358\ldots$ for the
+complement. The difference from the unrounded certificate is less than $0.043$
+percentage points. The construction assigns labels to primes independently of their
+Fibonacci quotients, so it gives no upper bound for $\underline\delta(C(0))$. Other
+choices of indices or further arithmetic information could give stronger estimates.
+The existence of a Wall--Sun--Sun prime remains open.
+
+\section*{Scope of the computations}
+
+The finite calculations in Sections~\ref{sec:mean}, \ref{sec:five}
+and~\ref{sec:limit} use exact rational arithmetic. In the accompanying
+\texttt{verify.py}, \texttt{balanced} checks the conductor estimate for
+the 99 remaining moduli. The functions \texttt{profile} and \texttt{five}
+derive the vertices, areas and bounds for the Fibonacci weights.
+The latter integrates the clipped sum twice, once by splitting at
+crossings and once by accumulating slope changes and using an
+antiderivative of the cap. The function \texttt{obstruction} evaluates
+all candidates for the maximum in Proposition~\ref{thm:limit}.
+The decimals printed by the program are for comparison.
+
+The other routines check selected Fourier identities, norm relations,
+order lifts, conjugate spans, determinant valuations and pairings. They
+also reproduce the two small matrix examples. The general divisibility
+arguments, the passage through norms and unit lattices, and the limiting
+density estimates are proved in the text.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{4pt}
+\setlength{\parskip}{0pt}
+\bibitem{Bachmann}
+H.~Bachmann, \emph{There are infinitely many non-Wolstenholme and
+non-Wieferich primes}, preprint (2026),
+\href{https://doi.org/10.48550/arXiv.2612.09531}{arXiv:2612.09531}.
+
+\bibitem{Split}
+\emph{A positive density of non-Wall--Sun--Sun primes}, manuscript in
+\href{https://github.com/HRN3KS/non-wall-sun-sun-primes}{\texttt{github.com/HRN3KS/non-wall-sun-sun-primes}}.
+
+\bibitem{Matsusaka}
+T.~Matsusaka, \emph{One of the numbers $Z_{\mathcal A}(3)$ and
+$Z_{\mathcal A}(5)$ is non-zero}, preprint (2026),
+\href{https://doi.org/10.48550/arXiv.2611.36287}{arXiv:2611.36287}.
+
+\bibitem{Nishibuchi}
+Y.~Nishibuchi, \emph{Infinitude of non-Wall--Sun--Sun primes:
+At least $4.07\%$ of primes are non-Wall--Sun--Sun primes},
+preprint (2026),
+\href{https://doi.org/10.48550/arXiv.2612.24870}{arXiv:2612.24870}.
+
+\bibitem{Ogarko}
+V.~Ogarko, \emph{More than one third of primes are non-Wieferich},
+preprint (2026),
+\href{https://doi.org/10.48550/arXiv.2612.36233}{arXiv:2612.36233}.
+
+\bibitem{Peng}
+W.~Peng, \emph{ABC implies there are infinitely many non-Fibonacci--Wieferich
+primes}, J. Number Theory \textbf{212} (2020), 354--375.
+\href{https://doi.org/10.1016/j.jnt.2019.11.010}{doi:10.1016/j.jnt.2019.11.010}.
+
+\bibitem{Wall}
+D.~D.~Wall, \emph{Fibonacci series modulo $m$}, Amer. Math. Monthly
+\textbf{67} (1960), no.~6, 525--532.
+\href{https://doi.org/10.1080/00029890.1960.11989541}{doi:10.1080/00029890.1960.11989541}.
+
+\bibitem{Williams}
+H.~C.~Williams, \emph{A note on the Fibonacci quotient $F_{p-\epsilon}/p$},
+Canad. Math. Bull. \textbf{25} (1982), no.~3, 366--370.
+\href{https://doi.org/10.4153/CMB-1982-053-0}{doi:10.4153/CMB-1982-053-0}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,35 @@
+{
+  "title": "Maximal order growth of cyclotomic units and the density of non-Wall-Sun-Sun primes",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "v1.0.0",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "email": "qianpeng@student.unimelb.edu.au",
+      "affiliations": []
+    }
+  ],
+  "description": "For every prime ℓ ≥ 5, a common set of rational primes of lower relative density at least a constant times ℓ^(−1/2) gives maximal order growth at every prime-power lift for a family of cyclotomic elements across infinitely many conductors. Orders are taken in the full quotient rings. When (ℓ − 1)/2 is prime, the same set works for each non-torsion unit of the full or real ℓth cyclotomic field up to finitely many unit-dependent exceptions. At ℓ = 5 the set consists of the non-Wall–Sun–Sun primes above five. Its lower relative density exceeds 18.8%, as does the lower relative density of disagreement with each fixed rational prediction of the signed Fibonacci quotient. A construction using intervals of primes shows that the final weighted inequality alone cannot force a density bound above 101/536. The existence of a Wall–Sun–Sun prime remains open.",
+  "keywords": [
+    "cyclotomic units",
+    "multiplicative orders",
+    "Fibonacci quotients",
+    "Wall-Sun-Sun primes",
+    "prime density"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/cyclotomic-unit-maximal-orders-non-wall-sun-sun-primes-density",
+      "relation": "issupplementto",
+      "scheme": "url"
+    }
+  ]
+}
